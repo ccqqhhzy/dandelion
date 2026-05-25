@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package echo_proto;
+
+message EchoReq {
+    int32 type = 1;
+    string info = 2;
+
+    enum Uri {
+        PLACEHOLDER = 0;
+        URI = 31588; // (123 << 8 | 100);
+    }
+}
+
+message EchoRsp {
+    int32 error_code = 1;
+    string error_msg = 2;
+    int32 type = 3;
+    string info = 4;
+
+    enum Uri {
+        PLACEHOLDER = 0;
+        URI = 31589; // (123 << 8 | 101);
+    }
+}
+
+

@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package dandelion;
+
+enum HeartbeatType {
+    Unknown = 0;
+    Ping = 1;
+    Pong = 2;
+}
+
+message HeartbeatReq {
+    string client_id = 1;
+    int64 timestamp = 2;      // send timestamp
+    HeartbeatType type = 3;   // Ping
+
+    enum Uri {
+        PLACEHOLDER = 0;
+        URI = 517143; // (2020 << 8 | 23);
+    }
+}
+
+message HeartbeatRsp {
+    int32 error_code = 1;
+    string error_msg = 2;
+    int64 timestamp = 3;      // recv timestamp
+    HeartbeatType type = 4;   // Pong
+
+    enum Uri {
+        PLACEHOLDER = 0;
+        URI = 517144; // (2020 << 8 | 24);
+    }
+}
